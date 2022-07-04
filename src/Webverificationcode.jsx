@@ -47,13 +47,15 @@ export default class Webverificationcode extends Component{
 		return(
 			length>0?
 			(
-				<VerificationComponent
-					value={value}
-					length={length}
-					style={this.props.style}
-					onChangeAction={(value)=>{this.onChangeAction(value);}}
-					onEndAction={(value)=>{this.onEndAction(value);}}
-				/>
+				<div className={this.props.class}>
+					<VerificationComponent
+						value={value}
+						length={length}
+						style={this.props.style}
+						onChangeAction={(value)=>{this.onChangeAction(value);}}
+						onEndAction={(value)=>{this.onEndAction(value);}}
+					/>
+				</div>
 			):(
 				null
 			)
