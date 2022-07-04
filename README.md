@@ -19,28 +19,7 @@ Download widget, place in dataview, set up relevant attributes.
 * `onEndAction` (optional): Triggered on final user input
 
 ### Sample Styling
-
-```
-export const VerificationComponentRed={
-        container:{},
-        root:{flex:1,padding:20},
-        codeFieldRoot:{marginTop:20},
-        cell:{
-                width:40,
-                height:40,
-                lineHeight:38,
-                fontSize:24,
-                borderWidth:2,
-                borderColor:"#FF8888",
-                backgroundColor:"#880000",
-                color:"#FF8888",
-                textAlign:"center",
-        },
-        focusCell:{
-                borderColor:"#000",
-        },
-};
-```
+Todo...
 
 ## Demo project
 ./test
