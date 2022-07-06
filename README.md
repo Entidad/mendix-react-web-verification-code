@@ -54,6 +54,18 @@ Download widget, place in dataview, set up relevant attributes.
 }
 ```
 
+## Caveats
+For now, until the relevant library used is forked, perform the following modifications in order to facilitate non-numeric input:
+
+```
+./node_modules/react-input-verification-code/dist/index.modern.js and
+./node_modules/react-input-verification-code/dist/index.js:
+
+...
+//if (Number.isNaN(+key)) return;
+...
+```
+
 ## Demo project
 ./test
 
