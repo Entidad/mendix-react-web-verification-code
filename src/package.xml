@@ -5,7 +5,7 @@
             <widgetFile path="Webverificationcode.xml"/>
         </widgetFiles>
         <files>
-            <file path="endidad/io/webverificationcode"/>
+            <file path="entidad/io/webverificationcode"/>
         </files>
     </clientModule>
 </package>
