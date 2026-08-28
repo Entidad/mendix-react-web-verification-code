@@ -1,47 +1,37 @@
-import{Component,createElement}from"react";
-//import{HelloWorldSample}from"./components/HelloWorldSample";
+import{Component}from"react";
 import{VerificationComponent}from"./components/VerificationComponent";
 import"./ui/Webverificationcode.css";
 export default class Webverificationcode extends Component{
 	constructor(props){
 		super(props);
 	}
-	onChangeAction(value){
-		if(this.props.value&&this.props.value.status=="available")this.props.value.setValue(value);
+	// Guarded action execution, shared by both events.
+	executeAction(action){
+		if(!action)return;
 		if(
-			this.props.onChangeAction
+			action.canExecute&&
+			action.isAuthorized&&
+			!(action.isExecuting&&action.disabledDuringExecution)
 		){
-			if(
-				this.props.onChangeAction.canExecute&&
-				this.props.onChangeAction.isAuthorized&&
-				!(
-					this.props.onChangeAction.isExecuting&&
-					this.props.onChangeAction.disabledDuringExecution
-				)
-			){
-				this.props.onChangeAction.execute();
-			}
+			action.execute();
 		}
+	}
+	// The attribute is written before the action runs, so a microflow triggered by
+	// either event reads the current code rather than the previous one.
+	writeValue(value){
+		if(this.props.value&&this.props.value.status=="available"&&!this.props.value.readOnly){
+			this.props.value.setValue(value);
+		}
+	}
+	onChangeAction(value){
+		this.writeValue(value);
+		this.executeAction(this.props.onChangeAction);
 	}
 	onEndAction(value){
-		if(this.props.value&&this.props.value.status=="available")this.props.value.setValue(value);
-		if(
-			this.props.onEndAction
-		){
-			if(
-				this.props.onEndAction.canExecute&&
-				this.props.onEndAction.isAuthorized&&
-				!(
-					this.props.onEndAction.isExecuting&&
-					this.props.onEndAction.disabledDuringExecution
-				)
-			){
-				this.props.onEndAction.execute();
-			}
-		}
+		this.writeValue(value);
+		this.executeAction(this.props.onEndAction);
 	}
 	render(){
-		const style=this.props.style;
 		const value=this.props.value.value||"";
 		const length=this.props.length.value?this.props.length.value.toNumber():0;
 		return(

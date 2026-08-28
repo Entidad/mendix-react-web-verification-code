@@ -1,42 +1,35 @@
-import{Component,createElement}from"react";
+import{Component}from"react";
 import ReactInputVerificationCode from"react-input-verification-code";
+import{StyleSheetManager}from"styled-components";
+import isPropValid from"@emotion/is-prop-valid";
+
+// styled-components 6 removed the automatic filtering of unknown props on host elements.
+// react-input-verification-code was written against v5 and feeds custom props --
+// itemsCount, activeIndex, dataCy -- into styled.div/styled.input, so under v6 they reach
+// the DOM and React logs an unknown-attribute error for each.
+// Validated against the known HTML attribute set rather than a hand-maintained list, so a
+// prop added by a future version of the library is filtered too. Only host elements are
+// filtered; composite components still receive every prop.
+function shouldForwardProp(prop,elementToBeCreated){
+	return typeof elementToBeCreated==="string"?isPropValid(prop):true;
+}
 export class VerificationComponent extends Component{
 	constructor(props){
 		super(props);
 		this.state={
 			value:this.props.value
 		};
-		/*
-			const ref = useBlurOnFulfill({cellCount: CELL_COUNT});
-	const CELL_COUNT = 5;
-	const[value,setValue]=useState("");
-	const ref=useBlurOnFulfill({value,cellCount:CELL_COUNT});
-	const[props,getCellOnLayoutHandler]=useClearByFocusCell({value,setValue,});
-		*/
-
 	}
 	componentDidMount(){
 	}
-	componentDidUpdate(prvprops,prvstate){
-		//console.error("componentDidUpdate(prvprops,prvstate):beg");
-		if(
-			//prvprops.value&&
-			//this.props.value&&
-			prvprops.value!=this.props.value
-		){
-			//console.error("componentDidUpdate(prvprops,prvstate):0");
+	componentDidUpdate(prvprops){
+		if(prvprops.value!=this.props.value){
 			this.setState({value:this.props.value});
-		}else{
-			//console.error("componentDidUpdate(prvprops,prvstate):1");
 		}
-		//console.error("componentDidUpdate(prvprops,prvstate):end");
 	}
 	componentWillUnmount(){
 	}
 	onChangeText(value){
-		//console.error("onChangeText");
-		//console.error("value");
-		//console.error(value);
 		this.setState({value:value},()=>{
 			if(value.length<this.props.length){
 				this.props.onChangeAction(value);
@@ -53,19 +46,11 @@ export class VerificationComponent extends Component{
 		);
 	}
 	render(){
-		/*
-		return(
-			<div
-				className="widget-hello-world"
-			>
-					Test
-			</div>
-		)
-		*/
 		return(
 			!isNaN(this.props.length)&&this.props.length>0?
 			(
 
+				<StyleSheetManager shouldForwardProp={shouldForwardProp}>
 				<ReactInputVerificationCode
 					autoFocus={true}
 					length={this.props.length}
@@ -77,8 +62,9 @@ export class VerificationComponent extends Component{
 					placeholder={""}
 					value={this.state.value}
 					type={"text"}
-					passwordMask={"•"}k
+					passwordMask={"•"}
 				/>
+				</StyleSheetManager>
 			):(
 				this.errorMessage("Some error")
 			)
